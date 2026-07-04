@@ -1,0 +1,174 @@
+/* dark_style.qss */
+
+/* 全局设置 */
+QWidget {
+    font-family: "Microsoft YaHei UI", "微软雅黑", "Segoe UI", sans-serif;
+    font-size: 14px;
+    color: #E0E0E0;
+    background-color: #2D2D2D;
+}
+
+/* 主窗口 */
+QMainWindow {
+    background-color: #202020;
+}
+
+/* 全新的顶部栏样式 */
+#topBarWidget {
+    border-bottom: 4px solid #5599FF;
+}
+
+/* 标题样式 */
+#titleLabel {
+    font-size: 32px;
+    font-weight: bold;
+    color: #5599FF;
+    border: none;
+    padding: 0 0 2px 0;
+}
+
+/* 校徽标签样式 */
+#logoLabel, #logoLabel2 {
+    background-color: transparent;
+    border: none;
+    padding-bottom: 2px;
+}
+
+/* 视频显示区域 */
+#videoDisplayLabel {
+    background-color: #000000;
+    border: 2px solid #444444;
+    border-radius: 8px;
+}
+
+/* 全局按钮样式 */
+QPushButton {
+    background-color: #4A90E2;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 18px;
+    font-weight: bold;
+    min-height: 28px;
+    transition: background-color 0.3s;
+}
+
+QPushButton:hover {
+    background-color: #5AA0F2;
+}
+
+QPushButton:pressed {
+    background-color: #3A80D2;
+}
+
+/* --- 【核心修改】调整底部按钮的内边距，让它们更紧凑 --- */
+#bottomControlBar QPushButton {
+    /* 移除 min-width，让按钮宽度自适应内容 */
+    /* 调整左右内边距 padding，让按钮不会过长 */
+    padding-left: 12px;
+    padding-right: 12px;
+}
+/* --- 修改结束 --- */
+
+
+/* 特殊按钮状态 */
+QPushButton#startDiagnosisBtn:checked, QPushButton#recordBtn:checked {
+    background-color: #D32F2F;
+    color: white;
+}
+QPushButton#startDiagnosisBtn:checked:hover, QPushButton#recordBtn:checked:hover {
+    background-color: #E53935;
+}
+
+/* 退出按钮使用警告色 */
+QPushButton#exitBtn {
+    background-color: #C0392B;
+}
+QPushButton#exitBtn:hover {
+    background-color: #E74C3C;
+}
+QPushButton#exitBtn:pressed {
+    background-color: #A93226;
+}
+
+
+/* GroupBox 分组框样式 */
+QGroupBox {
+    font-size: 16px;
+    font-weight: bold;
+    color: #4A90E2;
+    border: 1px solid #555555;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top center;
+    padding: 0 10px;
+}
+
+/* 进度条 */
+QProgressBar {
+    border: 1px solid #555555;
+    border-radius: 5px;
+    text-align: center;
+    color: white;
+    background-color: #3D3D3D;
+    font-weight: bold;
+}
+
+QProgressBar::chunk {
+    background-color: qlineargradient(x1: 0, y1: 0, x2: 1, y2: 0,
+                                      stop: 0 #4A90E2, stop: 1 #5AA0F2);
+    border-radius: 4px;
+    margin: 1px;
+}
+
+/* 下拉框 */
+QComboBox {
+    border: 1px solid #555555;
+    border-radius: 5px;
+    padding: 6px;
+    background-color: #3D3D3D;
+}
+QComboBox:hover { border-color: #4A90E2; }
+QComboBox::drop-down {
+    border: none;
+    width: 20px;
+}
+QComboBox QAbstractItemView {
+    border: 1px solid #555555;
+    background-color: #3D3D3D;
+    selection-background-color: #4A90E2;
+}
+
+/* 照片预览标签 */
+#snapshotLabel_1, #snapshotLabel_2 {
+    background-color: #1C1C1C;
+    border: 1px dashed #666666;
+    border-radius: 5px;
+}
+
+/* 滑动杆 - 专业风格 */
+QSlider::groove:horizontal {
+    border: 1px solid #444;
+    height: 8px;
+    background: #333;
+    margin: 2px 0;
+    border-radius: 4px;
+}
+
+QSlider::handle:horizontal {
+    background: #4A90E2;
+    border: 1px solid #4A90E2;
+    width: 18px;
+    height: 18px;
+    margin: -6px 0;
+    border-radius: 9px;
+}
+
+QSlider::handle:horizontal:hover {
+    background: #5AA0F2;
+    border: 1px solid #5AA0F2;
+}
